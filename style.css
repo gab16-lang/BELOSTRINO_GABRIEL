@@ -1,0 +1,426 @@
+:root {
+  --bg: #1a1421;
+  --bg2: #211a29;
+  --card: #2b2234;
+  --pink: #f49ab5;
+  --blush: #f6d0d6;
+  --cream: #fff8f9;
+  --muted: #c9b3c4;
+  --aurora: #8fd1b5;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --reading: Lora, Georgia, serif;
+  --ui: Jost, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: var(--reading);
+  background: var(--bg);
+  color: var(--blush);
+  line-height: 1.85;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; color: var(--cream); }
+img { max-width: 100%; }
+section p { max-width: 60ch; margin-bottom: 1.1rem; }
+
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: .9rem 1rem;
+  font-family: var(--ui);
+  pointer-events: none;
+}
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: .2rem;
+  padding: .3rem;
+  background: rgba(26, 20, 33, .6);
+  border: 1px solid rgba(246, 208, 214, .2);
+  border-radius: 50px;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+.menu a {
+  display: block;
+  padding: .55rem 1.2rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: .93rem;
+  border-radius: 40px;
+  transition: background .3s, color .3s;
+}
+.menu a:hover, .menu a:focus { background: var(--cream); color: var(--bg); outline: none; }
+
+header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--bg) url("images/video-poster.jpg") center / cover no-repeat;
+  color: var(--cream);
+}
+header video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(26, 20, 33, .75) 22%, rgba(26, 20, 33, 0) 60%),
+    linear-gradient(to right, rgba(26, 20, 33, .55) 0%, rgba(26, 20, 33, 0) 60%),
+    linear-gradient(to bottom, rgba(26, 20, 33, .5) 0%, rgba(26, 20, 33, 0) 22%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 7rem 1.4rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+  text-shadow: 0 2px 16px rgba(26, 20, 33, .6);
+}
+.logo-mark {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  color: var(--pink);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+header h1 { font-size: clamp(3.4rem, 13vw, 7.4rem); margin-bottom: .6rem; }
+.subtitle {
+  max-width: 30ch;
+  margin-bottom: 2rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--blush);
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: .8rem; font-family: var(--ui); text-shadow: none; }
+.btn {
+  display: inline-block;
+  padding: .9rem 2rem;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .3s, transform .25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-main { background: var(--cream); color: var(--bg); }
+.btn-main:hover { background: var(--pink); }
+.btn-alt { border-color: rgba(246, 208, 214, .5); background: rgba(26, 20, 33, .35); color: var(--cream); }
+.btn-alt:hover { background: rgba(246, 208, 214, .25); }
+
+.hero-card {
+  width: 250px;
+  padding: .6rem .6rem .9rem;
+  background: rgba(26, 20, 33, .55);
+  border: 1px solid rgba(246, 208, 214, .22);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  font-family: var(--ui);
+  text-shadow: none;
+}
+.hero-card img { display: block; width: 100%; height: 140px; object-fit: cover; border-radius: 14px; }
+.hero-card p { margin: .8rem .5rem .1rem; font-size: .92rem; line-height: 1.5; }
+.hero-card a { display: inline-block; margin: .3rem .5rem 0; color: var(--aurora); font-size: .92rem; font-weight: 500; text-decoration: none; }
+.hero-card a:hover { color: var(--cream); }
+
+main section { padding: 5.5rem 1.4rem; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+section h2 { font-size: clamp(2.4rem, 7vw, 3.8rem); margin-bottom: 1.3rem; }
+
+#home { padding-top: 3rem; }
+.statement {
+  max-width: 22ch;
+  margin: 0 auto 4rem;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--cream);
+}
+.home-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem; align-items: center; }
+.welcome {
+  margin-top: 1.6rem;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--pink);
+}
+.welcome strong { font-style: normal; font-weight: 600; }
+.featured { position: relative; }
+.featured img { display: block; width: 100%; height: 440px; object-fit: cover; border-radius: 22px; }
+.featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(26, 20, 33, .6) 22%, rgba(26, 20, 33, 0) 55%),
+    linear-gradient(to right, var(--bg) 0%, rgba(26, 20, 33, 0) 35%);
+}
+.featured figcaption {
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 1.1rem;
+  z-index: 1;
+  font-family: var(--ui);
+  font-size: .9rem;
+}
+
+#about { background: var(--bg2); }
+#about h3 { margin-bottom: .8rem; font-size: 2.1rem; }
+.countries { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 2rem 0 1.4rem; }
+.countries article, .plan, .compare {
+  padding: 2rem 1.8rem 1rem;
+  background: var(--card);
+  border: 1px solid rgba(246, 208, 214, .1);
+  border-radius: 22px;
+}
+.facts {
+  margin: 1.4rem 0 1rem;
+  padding-top: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35rem 1.2rem;
+  border-top: 1px solid rgba(246, 208, 214, .15);
+  font-family: var(--ui);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.facts dt { color: var(--aurora); font-weight: 500; }
+.why {
+  margin-bottom: 1.4rem;
+  padding: 2.6rem 2.2rem 1.5rem;
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, var(--card) 0%, var(--card) 38%, rgba(43, 34, 52, .55) 68%, rgba(43, 34, 52, .1) 100%),
+    url("images/snaefellsnes-aurora.jpg") center / cover no-repeat;
+}
+.why p { max-width: 46ch; }
+
+.plan { margin-bottom: 1.4rem; padding-bottom: 1.6rem; }
+.plan > p { color: var(--muted); }
+details { margin-top: .8rem; background: rgba(255, 248, 249, .05); border-radius: 14px; }
+summary {
+  padding: 1rem 1.3rem;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+summary:hover { color: var(--pink); }
+details[open] summary { color: var(--aurora); }
+.dream-note {
+  max-width: none;
+  margin: 0 1.3rem 1rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--pink);
+}
+details ol { margin: 0 1.3rem 1.2rem 3rem; font-size: .98rem; }
+details li { margin-bottom: .4rem; padding-left: .3rem; }
+
+.compare { padding-bottom: 1.8rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--ui); font-size: .95rem; line-height: 1.5; }
+caption { padding-bottom: 1rem; text-align: left; font-family: var(--display); font-size: 1.9rem; font-weight: 600; color: var(--cream); }
+th, td { padding: .8rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(246, 208, 214, .15); }
+thead th { color: var(--aurora); font-weight: 500; }
+tbody th { width: 22%; color: var(--cream); font-weight: 500; }
+
+.gallery-intro { font-family: var(--ui); color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.grid figure {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  background: var(--card);
+}
+.grid a { display: block; width: 100%; height: 100%; }
+.grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s ease, filter .8s ease;
+}
+.grid figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--tint) 0%, var(--tint) 12%, rgba(26, 20, 33, 0) 62%);
+  opacity: .85;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+.grid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 1rem 1.2rem 1.1rem;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  transition: transform .5s;
+  pointer-events: none;
+}
+.grid figure:hover img { transform: scale(1.1); filter: saturate(1.25); }
+.grid figure:hover::after { opacity: 1; }
+.grid figure:hover figcaption { transform: translateY(-.35rem); }
+.t1 { --tint: #5a5020; }
+.t2 { --tint: #3a4a6a; }
+.t3 { --tint: #1f5155; }
+.t4 { --tint: #4d4a2a; }
+.t5 { --tint: #555a1c; }
+.t6 { --tint: #44495f; }
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 20, 33, .96);
+}
+.lightbox:target { display: flex; }
+.lightbox-close {
+  position: absolute;
+  inset: 0;
+  padding: 1.2rem 1.6rem;
+  text-align: right;
+  font-family: var(--ui);
+  color: var(--cream);
+  text-decoration: none;
+}
+.lightbox figure { position: relative; max-width: 94%; pointer-events: none; text-align: center; }
+.lightbox img { max-height: 78vh; border-radius: 14px; }
+.lightbox figcaption { margin-top: .8rem; font-family: var(--display); font-size: 1.4rem; color: var(--cream); }
+
+#contact { background: var(--bg2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+form {
+  padding: 1.8rem 1.8rem 2rem;
+  background: var(--card);
+  border: 1px solid rgba(246, 208, 214, .12);
+  border-radius: 22px;
+  font-family: var(--ui);
+}
+label { display: block; margin: 1.2rem 0 .4rem; font-size: .95rem; }
+label:first-of-type { margin-top: 0; }
+input, textarea {
+  width: 100%;
+  padding: .85rem 1rem;
+  font: inherit;
+  color: var(--cream);
+  background: rgba(255, 248, 249, .07);
+  border: 1px solid rgba(246, 208, 214, .25);
+  border-radius: 12px;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--aurora); background: rgba(255, 248, 249, .12); }
+textarea { min-height: 140px; resize: vertical; }
+.buttons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+button {
+  padding: .85rem 2rem;
+  font: inherit;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background .3s, transform .25s;
+}
+button:hover { transform: translateY(-2px); }
+button[type="submit"] { background: var(--cream); color: var(--bg); }
+button[type="submit"]:hover { background: var(--pink); }
+button[type="reset"] { background: transparent; border-color: rgba(246, 208, 214, .5); color: var(--cream); }
+button[type="reset"]:hover { background: rgba(246, 208, 214, .15); }
+
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 1.4rem 1.5rem;
+  font-family: var(--ui);
+  color: var(--muted);
+  background:
+    linear-gradient(to bottom, var(--bg2) 0%, rgba(26, 20, 33, .78) 45%, rgba(26, 20, 33, .55) 100%),
+    url("images/kirkjufell-aurora.jpg") center bottom / cover no-repeat;
+}
+.footer-top { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+.footer-top h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+footer ul { list-style: none; }
+footer li a { display: inline-block; padding: .2rem 0; color: var(--blush); text-decoration: none; }
+footer li a:hover { color: var(--pink); }
+.credits { max-width: 1080px; margin: 3rem auto 0; font-size: .93rem; }
+.credits strong { color: var(--cream); font-weight: 500; }
+.watermark {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 17vw, 12rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(246, 208, 214, .14);
+  user-select: none;
+}
+
+@media (max-width: 860px) {
+  .hero-inner, .home-grid, .countries, .contact-grid, .footer-top { grid-template-columns: 1fr; }
+  .hero-card { width: 100%; max-width: 320px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .featured img { height: 300px; }
+}
+@media (max-width: 520px) {
+  main section { padding: 3.8rem 1.1rem; }
+  .menu a { padding: .5rem .8rem; font-size: .86rem; }
+  .grid { grid-template-columns: 1fr; }
+  .countries article, .plan, .compare { padding: 1.6rem 1.2rem .8rem; }
+  .why {
+    padding: 2rem 1.4rem 1rem;
+    background: linear-gradient(rgba(43, 34, 52, .9), rgba(43, 34, 52, .9)), url("images/snaefellsnes-aurora.jpg") center / cover no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header video { display: none; }
+  html { scroll-behavior: auto; }
+}
